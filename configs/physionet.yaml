@@ -1,0 +1,35 @@
+# PhysioNet CT-ICH (75 scans, NIfTI). Same settings as INSTANCE; brain masks remove false positives.
+output_dir: runs/physionet_fold4
+device: auto
+num_workers: 4
+seed: 0
+
+data:
+  type: nifti
+  images: data/physionet/ct_scans/*.nii
+  masks: data/physionet/masks/*.nii
+  brain_masks: null        # optional, e.g. data/physionet/brain_masks/*.nii.gz
+  image_size: 512
+  slices_per_scan: 32
+  n_folds: 5
+  test_fold: 4
+
+classifier:
+  pretrained: true
+  batch_size: 32
+  momentum: 0.9
+  stage1: {lr: 1.0e-4, epochs: 60}
+  stage2: {lr: 1.0e-4, epochs: 60}
+  stage3: {lr: 1.0e-4, epochs: 60}
+
+pseudolabels:
+  cam_threshold: 0.7
+  kmeans_k: 4
+  skull_threshold: 140
+
+segmenter:
+  batch_size: 32
+  lr: 1.0e-3
+  adam_eps: 1.0e-4
+  epochs: 70
+  init_features: 16

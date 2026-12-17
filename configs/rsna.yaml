@@ -1,0 +1,35 @@
+# RSNA Intracranial Hemorrhage Detection (large dataset, DICOM, image-level labels only).
+# Build data/rsna/index.csv first with scripts/prepare_rsna.py.
+output_dir: runs/rsna
+device: auto
+num_workers: 8
+seed: 0
+
+data:
+  type: rsna
+  index_csv: data/rsna/index.csv
+  val_fraction: 0.1
+  image_size: 512
+  # Optional: annotated test slices with voxel masks (<dicom file stem>.nii.gz)
+  test_index_csv: null
+  test_mask_dir: null
+
+classifier:
+  pretrained: true
+  batch_size: 32
+  momentum: 0.9
+  stage1: {lr: 1.0e-3, epochs: 125}
+  stage2: {lr: 1.0e-3, epochs: 125}
+  stage3: {lr: 1.0e-3, epochs: 125}
+
+pseudolabels:
+  cam_threshold: 0.7
+  kmeans_k: 4
+  skull_threshold: 140
+
+segmenter:
+  batch_size: 32
+  lr: 1.0e-3
+  adam_eps: 1.0e-4
+  epochs: 60
+  init_features: 16

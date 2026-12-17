@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper below."
+title: "SWICH-Seg"
+authors:
+  - family-names: Ramananda
+    given-names: Shreyas H.
+  - family-names: Sundaresan
+    given-names: Vaanathi
+preferred-citation:
+  type: article
+  title: "Label-Efficient Sequential Model-Based Weakly Supervised Intracranial Hemorrhage Segmentation in Low-Data Non-Contrast CT Imaging"
+  authors:
+    - family-names: Ramananda
+      given-names: Shreyas H.
+    - family-names: Sundaresan
+      given-names: Vaanathi
+  journal: "Medical Physics"
+  year: 2025
+  doi: "10.1002/mp.17689"
